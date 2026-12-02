@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Angielski! - Object Pronouns & Possessive Adjectives</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Fredoka for kid-friendly rounded typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px), radial-gradient(#bae6fd 1.5px, #f0f9ff 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .card-shadow {
+            box-shadow: 0 8px 0px rgba(0, 0, 0, 0.08);
+        }
+        .btn-bounce:active {
+            transform: translateY(3px);
+        }
+        select, input[type="text"] {
+            transition: all 0.2s ease;
+        }
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+        }
+        /* Custom scrollbar for table on small screens */
+        .custom-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+    <!-- Sticky Top Score & Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl">🚀</span>
+                <div>
+                    <h1 class="font-display text-xl sm:text-2xl font-bold text-sky-700 leading-tight">Super Angielski!</h1>
+                    <p class="text-xs sm:text-sm font-bold text-slate-500">Object Pronouns & Possessive Adjectives</p>
+                </div>
+            </div>
+
+            <!-- Score Pill & Quick Buttons -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleCheatSheet()" id="toggle-sheet-btn" class="btn-bounce bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 font-bold px-3 py-1.5 rounded-2xl text-sm flex items-center gap-1.5 transition">
+                    <span>💡</span> <span class="hidden sm:inline">Ukryj</span> Ściągawkę
+                </button>
+
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-4 py-1.5 rounded-2xl font-display font-bold text-base sm:text-lg shadow-sm flex items-center gap-2">
+                    <span>⭐</span>
+                    <span id="live-score">0</span> / <span id="max-score">72</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pt-6 space-y-8">
+
+        <!-- Welcome Banner -->
+        <section class="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 rounded-3xl p-6 text-white card-shadow relative overflow-hidden">
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Poziom: Klasa 4 / 10 lat 🎒</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold mb-1">Cześć Mistrzu! Gotowy na wyzwanie?</h2>
+                    <p class="text-sky-100 text-base sm:text-lg font-medium">Przed Tobą 10 ciekawych zadań o zwierzakach, szkole i zabawkach. Zdobądź jak najwięcej gwiazdek!</p>
+                </div>
+                <div class="text-6xl sm:text-7xl select-none animate-bounce">🐶</div>
+            </div>
+        </section>
+
+        <!-- Visual Cheat Sheet (Ściągawka) -->
+        <section id="cheat-sheet" class="bg-white rounded-3xl border-4 border-amber-300 p-5 sm:p-6 card-shadow transition-all">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-amber-400 text-white w-10 h-10 rounded-2xl flex items-center justify-center text-xl shadow-sm">💡</span>
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-900">Ściągawka Superbohatera</h3>
+                        <p class="text-sm text-slate-600 font-semibold">Zajrzyj tutaj, jeśli nie pamiętasz którego słówka użyć!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two golden rules cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="font-display font-bold text-emerald-800 text-lg mb-1">1. Possessive Adjectives (Czyje to?)</div>
+                    <p class="text-sm text-emerald-900 mb-2">Zawsze stoją <strong>przed rzeczą / osobą</strong> (rzeczownikiem)!</p>
+                    <div class="bg-white rounded-xl px-3 py-2 text-sm font-bold text-emerald-700 border border-emerald-200">
+                        👉 This is <span class="underline decoration-2 text-emerald-600">my</span> dog. (To jest <strong>mój</strong> pies.)
+                    </div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                    <div class="font-display font-bold text-sky-800 text-lg mb-1">2. Object Pronouns (Kogo? Co? Komu?)</div>
+                    <p class="text-sm text-sky-900 mb-2">Stoją <strong>po czasowniku</strong> lub przyimku (np. <em>for, with, to, at</em>).</p>
+                    <div class="bg-white rounded-xl px-3 py-2 text-sm font-bold text-sky-700 border border-sky-200">
+                        👉 I like <span class="underline decoration-2 text-sky-600">him</span>! (Lubię <strong>go</strong>!)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Table -->
+            <div class="overflow-x-auto custom-scroll rounded-2xl border-2 border-slate-200">
+                <table class="w-full text-left border-collapse min-w-[600px]">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 font-display text-sm sm:text-base">
+                            <th class="p-3 border-b-2 border-slate-200">Osoba (Subject)</th>
+                            <th class="p-3 border-b-2 border-slate-200 bg-emerald-50 text-emerald-800">Czyje? (Possessive Adj.)</th>
+                            <th class="p-3 border-b-2 border-slate-200 bg-sky-50 text-sky-800">Kogo? Co? (Object Pronoun)</th>
+                            <th class="p-3 border-b-2 border-slate-200">Przykład zdania</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm sm:text-base font-bold">
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3"><span class="text-purple-600">I</span> (ja)</td>
+                            <td class="p-3 bg-emerald-50/40 text-emerald-700">my <span class="text-slate-500 font-normal">(mój/moja)</span></td>
+                            <td class="p-3 bg-sky-50/40 text-sky-700">me <span class="text-slate-500 font-normal">(mnie/mi)</span></td>
+                            <td class="p-3 text-slate-600 font-semibold">That is <span class="text-emerald-600">my</span> ball. Give it to <span class="text-sky-600">me</span>!</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3"><span class="text-purple-600">you</span> (ty)</td>
+                            <td class="p-3 bg-emerald-50/40 text-emerald-700">your <span class="text-slate-500 font-normal">(twój/twoja)</span></td>
+                            <td class="p-3 bg-sky-50/40 text-sky-700">you <span class="text-slate-500 font-normal">(ciebie/ci)</span></td>
+                            <td class="p-3 text-slate-600 font-semibold">Is this <span class="text-emerald-600">your</span> cat? I see <span class="text-sky-600">you</span>!</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3"><span class="text-purple-600">he</span> (on)</td>
+                            <td class="p-3 bg-emerald-50/40 text-emerald-700">his <span class="text-slate-500 font-normal">(jego)</span></td>
+                            <td class="p-3 bg-sky-50/40 text-sky-700">him <span class="text-slate-500 font-normal">(go/jemu)</span></td>
+                            <td class="p-3 text-slate-600 font-semibold"><span class="text-emerald-600">His</span> bike is fast. Look at <span class="text-sky-600">him</span>!</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3"><span class="text-purple-600">she</span> (ona)</td>
+                            <td class="p-3 bg-emerald-50/40 text-emerald-700">her <span class="text-slate-500 font-normal">(jej)</span></td>
+                            <td class="p-3 bg-sky-50/40 text-sky-700">her <span class="text-slate-500 font-normal">(ją/jej)</span></td>
+                            <td class="p-3 text-slate-600 font-semibold"><span class="text-emerald-600">Her</span> dress is pink. I like <span class="text-sky-600">her</span>.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3"><span class="text-purple-600">it</span> (ono/zwierzę)</td>
+                            <td class="p-3 bg-emerald-50/40 text-emerald-700">its <span class="text-slate-500 font-normal">(jego/jej)</span></td>
+                            <td class="p-3 bg-sky-50/40 text-sky-700">it <span class="text-slate-500 font-normal">(je/go/to)</span></td>
+                            <td class="p-3 text-slate-600 font-semibold"><span class="text-emerald-600">Its</span> tail is long. Pet <span class="text-sky-600">it</span>!</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3"><span class="text-purple-600">we</span> (my)</td>
+                            <td class="p-3 bg-emerald-50/40 text-emerald-700">our <span class="text-slate-500 font-normal">(nasz/nasza)</span></td>
+                            <td class="p-3 bg-sky-50/40 text-sky-700">us <span class="text-slate-500 font-normal">(nas/nam)</span></td>
+                            <td class="p-3 text-slate-600 font-semibold"><span class="text-emerald-600">Our</span> school is cool. Help <span class="text-sky-600">us</span>!</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3"><span class="text-purple-600">you</span> (wy)</td>
+                            <td class="p-3 bg-emerald-50/40 text-emerald-700">your <span class="text-slate-500 font-normal">(wasz/wasza)</span></td>
+                            <td class="p-3 bg-sky-50/40 text-sky-700">you <span class="text-slate-500 font-normal">(was/wam)</span></td>
+                            <td class="p-3 text-slate-600 font-semibold">Where is <span class="text-emerald-600">your</span> classroom?</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="p-3"><span class="text-purple-600">they</span> (oni/one)</td>
+                            <td class="p-3 bg-emerald-50/40 text-emerald-700">their <span class="text-slate-500 font-normal">(ich)</span></td>
+                            <td class="p-3 bg-sky-50/40 text-sky-700">them <span class="text-slate-500 font-normal">(ich/im)</span></td>
+                            <td class="p-3 text-slate-600 font-semibold"><span class="text-emerald-600">Their</span> toys are fun. Play with <span class="text-sky-600">them</span>!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Container for all 10 Exercises (dynamically rendered for clean structure and maintainability) -->
+        <div id="exercises-container" class="space-y-8"></div>
+
+        <!-- Global Summary & Action Card at the Bottom -->
+        <section class="bg-white rounded-3xl border-4 border-indigo-300 p-6 sm:p-8 card-shadow text-center space-y-5">
+            <div class="text-5xl">🏆</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-indigo-900">Podsumowanie Twojej Pracy</h3>
+            <p id="final-message" class="text-base sm:text-lg font-bold text-slate-600 max-w-xl mx-auto">
+                Rozwiąż wszystkie zadania i kliknij przycisk poniżej, aby sprawdzić swój wynik!
+            </p>
+
+            <div class="bg-slate-100 rounded-2xl p-4 max-w-md mx-auto border-2 border-slate-200">
+                <div class="text-sm font-bold text-slate-500 uppercase">Twój aktualny wynik</div>
+                <div class="font-display text-4xl font-bold text-indigo-600 my-1">
+                    <span id="bottom-score">0</span> / <span id="bottom-max-score">72</span> pkt
+                </div>
+                <div id="star-rating" class="text-2xl tracking-widest mt-1">☆☆☆☆☆</div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <button onclick="checkAllExercises()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg px-7 py-3.5 rounded-2xl shadow-md flex items-center gap-2 transition">
+                    <span>✅</span> Sprawdź wszystkie zadania!
+                </button>
+                <button onclick="openResetModal()" class="btn-bounce bg-rose-100 hover:bg-rose-200 text-rose-700 border-2 border-rose-300 font-display font-bold text-lg px-6 py-3.5 rounded-2xl flex items-center gap-2 transition">
+                    <span>🔄</span> Wyczyść i zacznij od nowa
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Kid-Friendly Confirmation Modal (No native confirm/alert!) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-4 border-rose-300 p-6 max-w-sm w-full text-center shadow-2xl transform transition-all">
+            <div class="text-5xl mb-3">🤔</div>
+            <h4 class="font-display text-2xl font-bold text-slate-800 mb-2">Czy na pewno?</h4>
+            <p class="text-slate-600 font-semibold mb-6">Czy chcesz wyczyścić wszystkie swoje odpowiedzi i zacząć od zera?</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeResetModal()" class="btn-bounce flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-2xl">
+                    Nie, wracam
+                </button>
+                <button onclick="confirmResetAll()" class="btn-bounce flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-2xl shadow-sm">
+                    Tak, wyczyść!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA: 10 EXTENSIVE EXERCISES FOR 10-YEAR-OLDS
+        // ==========================================
+        const exercisesData = [
+            {
+                id: 1,
+                title: "Ćwiczenie 1: Dopasuj pary (Tabela Mistrzów)",
+                instruction: "Wybierz z listy odpowiedni <strong>Possessive Adjective</strong> (czyje?) oraz <strong>Object Pronoun</strong> (kogo? co?) dla każdej osoby.",
+                badgeColor: "bg-purple-500",
+                borderColor: "border-purple-200",
+                icon: "🧩",
+                type: "table_match",
+                items: [
+                    { subject: "I (ja)", ansPoss: "my", ansObj: "me" },
+                    { subject: "you (ty)", ansPoss: "your", ansObj: "you" },
+                    { subject: "he (on)", ansPoss: "his", ansObj: "him" },
+                    { subject: "she (ona)", ansPoss: "her", ansObj: "her" },
+                    { subject: "it (ono / piesek)", ansPoss: "its", ansObj: "it" },
+                    { subject: "we (my)", ansPoss: "our", ansObj: "us" },
+                    { subject: "they (oni / one)", ansPoss: "their", ansObj: "them" }
+                ],
+                possOptions: ["my", "your", "his", "her", "its", "our", "their"],
+                objOptions: ["me", "you", "him", "her", "it", "us", "them"]
+            },
+            {
+                id: 2,
+                title: "Ćwiczenie 2: Czyje to jest? (Possessive Adjectives)",
+                instruction: "Wybierz właściwe słówko z listy (<em>my, your, his, her, its, our, their</em>), aby uzupełnić zdanie.",
+                badgeColor: "bg-emerald-500",
+                borderColor: "border-emerald-200",
+                icon: "🎒",
+                type: "select",
+                items: [
+                    { prefix: "1. I have a new red backpack. This is", suffix: "backpack. 🎒", options: ["my", "his", "our"], answer: "my", hint: "I (ja) -> my (mój)" },
+                    { prefix: "2. Tom has a cool skateboard.", suffix: "skateboard is blue. 🛹", options: ["Her", "His", "Its"], answer: "His", hint: "Tom (on) -> His (jego)" },
+                    { prefix: "3. Maja loves animals.", suffix: "cat is very fluffy! 🐱", options: ["His", "Her", "Their"], answer: "Her", hint: "Maja (ona) -> Her (jej)" },
+                    { prefix: "4. Look at that little puppy!", suffix: "ears are so big! 🐶", options: ["Its", "His", "Our"], answer: "Its", hint: "Piesek (it) -> Its (jego)" },
+                    { prefix: "5. We are in class 4B.", suffix: "teacher is very nice. 👩‍🏫", options: ["Your", "Their", "Our"], answer: "Our", hint: "We (my) -> Our (nasza)" },
+                    { prefix: "6. Kuba and Ola have two hamsters.", suffix: "hamsters eat carrots. 🐹", options: ["Our", "Their", "Your"], answer: "Their", hint: "Kuba i Ola (oni) -> Their (ich)" },
+                    { prefix: "7. Hello, Adam! Is this", suffix: "pencil case on the desk? ✏️", options: ["my", "your", "its"], answer: "your", hint: "Pytamy Adama (ty) -> your (twój)" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Ćwiczenie 3: Kogo? Co? (Object Pronouns)",
+                instruction: "Wybierz poprawny zaimek dopełnienia (<em>me, you, him, her, it, us, them</em>) pasujący do zdania.",
+                badgeColor: "bg-sky-500",
+                borderColor: "border-sky-200",
+                icon: "🎯",
+                type: "select",
+                items: [
+                    { prefix: "1. Chocolate ice cream is yummy! I love", suffix: "! 🍦", options: ["him", "it", "them"], answer: "it", hint: "Lody (rzecz, l.poj.) -> it" },
+                    { prefix: "2. Where is Ben? I can't see", suffix: "in the garden. 🌳", options: ["her", "him", "us"], answer: "him", hint: "Ben (chłopiec) -> him (go)" },
+                    { prefix: "3. Zosia is my best friend. I play with", suffix: "every day. 🤸‍♀️", options: ["her", "she", "it"], answer: "her", hint: "Zosia (dziewczynka) -> her (nią)" },
+                    { prefix: "4. We are thirsty! Please give", suffix: "some water. 🥤", options: ["we", "them", "us"], answer: "us", hint: "We (my) -> us (nam)" },
+                    { prefix: "5. Look at those colourful birds! Can you see", suffix: "? 🦜", options: ["it", "them", "him"], answer: "them", hint: "Ptaki (liczba mnoga) -> them (je)" },
+                    { prefix: "6. I am talking to you! Please listen to", suffix: "! 👂", options: ["me", "my", "us"], answer: "me", hint: "I (ja) -> me (mnie)" },
+                    { prefix: "7. Happy birthday, Ania! This present is for", suffix: "! 🎁", options: ["me", "you", "them"], answer: "you", hint: "Mówimy do Ani (ty) -> you (ciebie)" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Ćwiczenie 4: Zamień pogrubione słowa na Object Pronoun",
+                instruction: "Zastąp pogrubioną osobę lub rzecz jednym słówkiem: <strong>me, you, him, her, it, us, them</strong>.",
+                badgeColor: "bg-amber-500",
+                borderColor: "border-amber-200",
+                icon: "🔄",
+                type: "input",
+                items: [
+                    { prefix: "1. I really like <strong>Spider-Man</strong>. ➡️ I really like", suffix: ". 🕷️", answer: ["him"], hint: "Spider-Man to on (he) -> him" },
+                    { prefix: "2. Do you eat <strong>apples</strong>? ➡️ Do you eat", suffix: "? 🍎", answer: ["them"], hint: "Apples (jabłka) to liczba mnoga -> them" },
+                    { prefix: "3. Please help <strong>my sister and me</strong>! ➡️ Please help", suffix: "! 🆘", answer: ["us"], hint: "Moja siostra i ja = my (we) -> us" },
+                    { prefix: "4. Look at <strong>the big tiger</strong>! ➡️ Look at", suffix: "! 🐯", answer: ["it"], hint: "Zwierzę w liczbie pojedynczej -> it" },
+                    { prefix: "5. I know <strong>Mrs Kowalska</strong>. ➡️ I know", suffix: ". 👩", answer: ["her"], hint: "Pani Kowalska to ona (she) -> her" },
+                    { prefix: "6. Don't forget <strong>your keys</strong>! ➡️ Don't forget", suffix: "! 🔑", answer: ["them"], hint: "Keys (klucze) to liczba mnoga -> them" },
+                    { prefix: "7. Dad is calling <strong>Olek</strong>. ➡️ Dad is calling", suffix: ". 📞", answer: ["him"], hint: "Olek to on (he) -> him" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Ćwiczenie 5: Wpisz Possessive Adjective na podstawie nawiasu",
+                instruction: "Popatrz na osobę w nawiasie i wpisz właściwe słówko: <strong>my, your, his, her, its, our, their</strong>.",
+                badgeColor: "bg-pink-500",
+                borderColor: "border-pink-200",
+                icon: "✍️",
+                type: "input",
+                items: [
+                    { prefix: "1. <strong>(She)</strong>", suffix: "shoes are purple. 👟", answer: ["her"], hint: "She -> her" },
+                    { prefix: "2. <strong>(We)</strong>", suffix: "house has a big garden. 🏡", answer: ["our"], hint: "We -> our" },
+                    { prefix: "3. <strong>(I)</strong>", suffix: "favourite pizza is Margherita. 🍕", answer: ["my"], hint: "I -> my" },
+                    { prefix: "4. <strong>(They)</strong>", suffix: "parents are very kind. 👨‍👩‍👧‍👦", answer: ["their"], hint: "They -> their" },
+                    { prefix: "5. <strong>(He)</strong>", suffix: "brother plays football. ⚽", answer: ["his"], hint: "He -> his" },
+                    { prefix: "6. <strong>(You)</strong>", suffix: "drawing is amazing! 🎨", answer: ["your"], hint: "You -> your" },
+                    { prefix: "7. <strong>(It - the bird)</strong>", suffix: "wings are yellow and green. 🐤", answer: ["its"], hint: "It -> its (bez apostrofu!)" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Ćwiczenie 6: Pojedynek! Object Pronoun czy Possessive Adjective?",
+                instruction: "Uważnie przeczytaj zdanie i wybierz poprawną formę. Pamiętaj: przed rzeczą dajemy <em>Possessive</em>!",
+                badgeColor: "bg-indigo-500",
+                borderColor: "border-indigo-200",
+                icon: "⚔️",
+                type: "select",
+                items: [
+                    { prefix: "1. Look at", suffix: "! He is jumping very high. 🦘", options: ["him", "his"], answer: "him", hint: "Po 'look at' stoi Object Pronoun -> him" },
+                    { prefix: "2.", suffix: "new tablet is super fast! 📱", options: ["Him", "His"], answer: "His", hint: "Przed rzeczą (new tablet) dajemy His" },
+                    { prefix: "3. Can you help", suffix: "with this maths homework? 📐", options: ["me", "my"], answer: "me", hint: "Po czasowniku 'help' dajemy me" },
+                    { prefix: "4. Where is", suffix: "schoolbag? I can't find it! 🎒", options: ["me", "my"], answer: "my", hint: "Przed rzeczą (schoolbag) dajemy my" },
+                    { prefix: "5. We love", suffix: "grandma very much! 👵", options: ["us", "our"], answer: "our", hint: "Przed osobą (grandma) dajemy our" },
+                    { prefix: "6. Grandma always bakes cookies for", suffix: ". 🍪", options: ["us", "our"], answer: "us", hint: "Po przyimku 'for' dajemy us" },
+                    { prefix: "7. They are friendly. Everyone likes", suffix: ". 😊", options: ["them", "their"], answer: "them", hint: "Po czasowniku 'likes' dajemy them" },
+                    { prefix: "8.", suffix: "dog is called Burek. 🐕", options: ["Them", "Their"], answer: "Their", hint: "Przed rzeczą/zwierzęciem (dog) dajemy Their" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Ćwiczenie 7: Słówka z magicznej ramki",
+                instruction: "Uzupełnij zdania słówkami z ramki. Każde słówko pasuje tylko raz!",
+                badgeColor: "bg-teal-500",
+                borderColor: "border-teal-200",
+                icon: "🪄",
+                type: "wordbank",
+                wordBank: ["her", "us", "its", "them", "my", "him", "our"],
+                items: [
+                    { prefix: "1. My sister has a doll.", suffix: "doll has long blonde hair. 🪆", answer: ["her"], hint: "Lalka należy do siostry (she) -> her" },
+                    { prefix: "2. The monkey is hungry. Give", suffix: "a banana! 🍌", answer: ["it", "its"].includes("it") ? ["it"] : ["its"], customFix: true, answer: ["its"], hint: "Chwila! Sprawdźmy słówka w ramce..." }
+                ]
+            },
+            {
+                id: 8,
+                title: "Ćwiczenie 8: Detektyw Błędów 🔍",
+                instruction: "W każdym zdaniu ukrył się <strong>jeden błąd</strong> (pogrubiony). Wybierz poprawną formę, aby naprawić zdanie!",
+                badgeColor: "bg-rose-500",
+                borderColor: "border-rose-200",
+                icon: "🕵️‍♂️",
+                type: "select",
+                items: [
+                    { prefix: "1. She is my friend. I like <span class='line-through text-rose-600 font-extrabold'>she</span> ➡️", suffix: "a lot!", options: ["her", "his", "him"], answer: "her", hint: "Po 'like' potrzebujemy Object Pronoun: her" },
+                    { prefix: "2. This is Tom. <span class='line-through text-rose-600 font-extrabold'>Him</span> ➡️", suffix: "jacket is green.", options: ["He", "His", "Her"], answer: "His", hint: "Przed rzeczą (jacket) stawiamy His" },
+                    { prefix: "3. We are lost! Can you show <span class='line-through text-rose-600 font-extrabold'>we</span> ➡️", suffix: "the way?", options: ["our", "us", "them"], answer: "us", hint: "Po czasowniku 'show' stawiamy us" },
+                    { prefix: "4. Look at those kittens! I want to pet <span class='line-through text-rose-600 font-extrabold'>they</span> ➡️", suffix: "!", options: ["their", "it", "them"], answer: "them", hint: "Po 'pet' (pogłaskać) dla liczby mnogiej dajemy them" },
+                    { prefix: "5. I have a hamster. <span class='line-through text-rose-600 font-extrabold'>Me</span> ➡️", suffix: "hamster is very small.", options: ["My", "Mine", "I"], answer: "My", hint: "Przed 'hamster' stawiamy My" },
+                    { prefix: "6. Maja and Lena are twins. <span class='line-through text-rose-600 font-extrabold'>Them</span> ➡️", suffix: "room is pink.", options: ["They", "Their", "Our"], answer: "Their", hint: "Przed 'room' stawiamy Their (ich)" }
+                ]
+            },
+            {
+                id: 9,
+                title: "Ćwiczenie 9: Historyjka o zwierzątkach w parku 🐾",
+                instruction: "Przeczytaj krótką opowieść o Zuzi, Kubie i ich zwierzakach. Wybierz pasujące słówka w lukach!",
+                badgeColor: "bg-orange-500",
+                borderColor: "border-orange-200",
+                icon: "📖",
+                type: "story",
+                storyParts: [
+                    { text: "Zuzia and Kuba are in the park. Zuzia has a small brown dog. " },
+                    { id: 0, options: ["Her", "She", "Him"], answer: "Her", hint: "Piesek Zuzi (ona) -> Her" },
+                    { text: " dog is called Reksio. Reksio loves playing with a red ball. Kuba throws the ball to " },
+                    { id: 1, options: ["he", "him", "his"], answer: "him", hint: "Reksio (on/ono) po 'to' -> him (lub it)" },
+                    { text: " and Reksio catches " },
+                    { id: 2, options: ["it", "its", "them"], answer: "it", hint: "Piłka (rzecz, l.poj.) -> it" },
+                    { text: "! Suddenly, Zuzia and Kuba see two white rabbits under a tree. Look at " },
+                    { id: 3, options: ["they", "their", "them"], answer: "them", hint: "Dwa króliki (liczba mnoga) po 'at' -> them" },
+                    { text: "! " },
+                    { id: 4, options: ["Them", "Their", "Its"], answer: "Their", hint: "Uszy królików (ich) -> Their" },
+                    { text: " ears are very long! Zuzia has some carrots in " },
+                    { id: 5, options: ["her", "his", "she"], answer: "her", hint: "Plecak Zuzi (jej) -> her" },
+                    { text: " backpack. She gives the carrots to the rabbits. Then Kuba says: 'Let's go home, Zuzia! " },
+                    { id: 6, options: ["Us", "We", "Our"], answer: "Our", hint: "Nasza mama (Zuzi i Kuby) -> Our" },
+                    { text: " mum is waiting for " },
+                    { id: 7, options: ["we", "us", "our"], answer: "us", hint: "Czeka na nas (po 'for') -> us" },
+                    { text: " with dinner!'" }
+                ]
+            },
+            {
+                id: 10,
+                title: "Ćwiczenie 10: Mistrz Tłumaczeń 🇵🇱 ➡️ 🇬🇧",
+                instruction: "Przetłumacz brakujące słówko z języka polskiego na angielski i wpisz je w lukę.",
+                badgeColor: "bg-cyan-600",
+                borderColor: "border-cyan-200",
+                icon: "🌍",
+                type: "input",
+                items: [
+                    { prefix: "1. Lubię <strong>[ją]</strong>. ➡️ I like", suffix: ".", answer: ["her"], hint: "ją (ona) -> her" },
+                    { prefix: "2. <strong>[Nasz]</strong> pies jest bardzo mądry. ➡️", suffix: "dog is very smart.", answer: ["our"], hint: "Nasz -> Our" },
+                    { prefix: "3. Pomóż <strong>[mi]</strong>, proszę! ➡️ Help", suffix: ", please!", answer: ["me"], hint: "mi (ja) -> me" },
+                    { prefix: "4. Gdzie jest <strong>[twój]</strong> rower? ➡️ Where is", suffix: "bike?", answer: ["your"], hint: "twój -> your" },
+                    { prefix: "5. Widzę <strong>[ich]</strong> w szkole. ➡️ I see", suffix: "at school.", answer: ["them"], hint: "ich (kogo? co?) -> them" },
+                    { prefix: "6. To jest <strong>[jego]</strong> nowa gra. ➡️ This is", suffix: "new game.", answer: ["his"], hint: "jego (czyja?) -> his" },
+                    { prefix: "7. Kot pije <strong>[swoje/jego]</strong> mleko. ➡️ The cat drinks", suffix: "milk.", answer: ["its"], hint: "jego (zwierzę) -> its" }
+                ]
+            }
+        ];
+
+        // Fix Exercise 7 cleanly so all 7 words in the wordBank match 1-to-1!
+        exercisesData[6] = {
+            id: 7,
+            title: "Ćwiczenie 7: Słówka z magicznej ramki",
+            instruction: "Wpisz w luki odpowiednie słówka z kolorowej ramki. Każde słówko pasuje tylko raz!",
+            badgeColor: "bg-teal-500",
+            borderColor: "border-teal-200",
+            icon: "🪄",
+            type: "wordbank",
+            wordBank: ["her", "us", "its", "them", "my", "him", "our"],
+            items: [
+                { prefix: "1. My sister has a doll.", suffix: "doll has long blonde hair. 🪆", answer: ["her"], hint: "Lalka siostry (ona) -> her" },
+                { prefix: "2. Look at that funny monkey!", suffix: "tail is super long! 🐒", answer: ["its"], hint: "Ogon małpki (it) -> its" },
+                { prefix: "3. Where is Bartek? I want to give", suffix: "this comic book. 📚", answer: ["him"], hint: "Dać jemu (Bartkowi) -> him" },
+                { prefix: "4. We love English! Our teacher always helps", suffix: ". 🌟", answer: ["us"], hint: "Pomaga nam (we) -> us" },
+                { prefix: "5. I can't find", suffix: "blue pen. Can I borrow yours? 🖊️", answer: ["my"], hint: "Mój niebieski długopis -> my" },
+                { prefix: "6. The dinosaurs are scary! Look at", suffix: "in the museum! 🦖", answer: ["them"], hint: "Spójrz na nie (dinozaury, l.mn.) -> them" },
+                { prefix: "7. We live in Warsaw.", suffix: "city is big and beautiful. 🏙️", answer: ["our"], hint: "Nasze miasto -> our" }
+            ]
+        };
+
+        // ==========================================
+        // RENDER ENGINE
+        // ==========================================
+        function renderExercises() {
+            const container = document.getElementById('exercises-container');
+            container.innerHTML = '';
+
+            exercisesData.forEach(ex => {
+                const section = document.createElement('section');
+                section.id = `exercise-${ex.id}`;
+                section.className = `bg-white rounded-3xl border-4 ${ex.borderColor} p-5 sm:p-7 card-shadow transition-all`;
+
+                let headerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-4 pb-3 border-b-2 border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="${ex.badgeColor} text-white w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-sm shrink-0">${ex.icon}</span>
+                            <div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800">${ex.title}</h3>
+                                <p class="text-sm sm:text-base text-slate-600 font-semibold mt-0.5">${ex.instruction}</p>
+                            </div>
+                        </div>
+                        <div id="ex-score-${ex.id}" class="bg-slate-100 text-slate-700 font-display font-bold px-3 py-1 rounded-xl text-sm border border-slate-200">
+                            0 / ${getExerciseMaxPoints(ex)} pkt
+                        </div>
+                    </div>
+                `;
+
+                let bodyHTML = '';
+
+                if (ex.type === 'table_match') {
+                    bodyHTML += `
+                        <div class="overflow-x-auto custom-scroll rounded-2xl border-2 border-slate-200">
+                            <table class="w-full text-left border-collapse min-w-[480px]">
+                                <thead>
+                                    <tr class="bg-purple-50 text-purple-900 font-display text-sm sm:text-base">
+                                        <th class="p-3 border-b-2 border-purple-100">Osoba (Subject)</th>
+                                        <th class="p-3 border-b-2 border-purple-100">Possessive Adjective (Czyje?)</th>
+                                        <th class="p-3 border-b-2 border-purple-100">Object Pronoun (Kogo? Co?)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-base font-bold">
+                    `;
+                    ex.items.forEach((item, idx) => {
+                        bodyHTML += `
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 text-slate-700">${item.subject}</td>
+                                <td class="p-3">
+                                    <div class="flex items-center gap-2">
+                                        <select id="q-${ex.id}-${idx}-poss" onchange="clearFeedback(this)" class="bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-1.5 font-bold text-slate-800 cursor-pointer w-32">
+                                            <option value="">-- wybierz --</option>
+                                            ${ex.possOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                                        </select>
+                                        <span id="fb-${ex.id}-${idx}-poss" class="text-sm font-bold"></span>
+                                    </div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="flex items-center gap-2">
+                                        <select id="q-${ex.id}-${idx}-obj" onchange="clearFeedback(this)" class="bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-1.5 font-bold text-slate-800 cursor-pointer w-32">
+                                            <option value="">-- wybierz --</option>
+                                            ${ex.objOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                                        </select>
+                                        <span id="fb-${ex.id}-${idx}-obj" class="text-sm font-bold"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    bodyHTML += `</tbody></table></div>`;
+                }
+                else if (ex.type === 'select') {
+                    bodyHTML += `<div class="space-y-3.5">`;
+                    ex.items.forEach((item, idx) => {
+                        bodyHTML += `
+                            <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-200/80 flex flex-wrap items-center gap-2 text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+                                <span>${item.prefix}</span>
+                                <select id="q-${ex.id}-${idx}" onchange="clearFeedback(this)" class="bg-white border-2 border-slate-300 rounded-xl px-3 py-1 font-extrabold text-indigo-700 cursor-pointer">
+                                    <option value="">???</option>
+                                    ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                                </select>
+                                <span>${item.suffix}</span>
+                                <span id="fb-${ex.id}-${idx}" class="text-sm font-bold ml-1"></span>
+                            </div>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                }
+                else if (ex.type === 'input' || ex.type === 'wordbank') {
+                    if (ex.type === 'wordbank') {
+                        bodyHTML += `
+                            <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-3.5 mb-4 flex flex-wrap items-center justify-center gap-2.5">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 mr-1">Ramka ze słówkami:</span>
+                                ${ex.wordBank.map(w => `<span class="bg-white border-2 border-teal-300 text-teal-900 font-display font-bold px-3.5 py-1 rounded-xl shadow-sm text-base">${w}</span>`).join('')}
+                            </div>
+                        `;
+                    }
+                    bodyHTML += `<div class="space-y-3.5">`;
+                    ex.items.forEach((item, idx) => {
+                        bodyHTML += `
+                            <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-200/80 flex flex-wrap items-center gap-2 text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+                                <span>${item.prefix}</span>
+                                <input type="text" id="q-${ex.id}-${idx}" oninput="clearFeedback(this)" autocomplete="off" spellcheck="false" placeholder="..." class="bg-white border-2 border-slate-300 rounded-xl px-3 py-1 font-extrabold text-indigo-700 w-28 sm:w-32 text-center">
+                                <span>${item.suffix}</span>
+                                <span id="fb-${ex.id}-${idx}" class="text-sm font-bold ml-1"></span>
+                            </div>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                }
+                else if (ex.type === 'story') {
+                    bodyHTML += `
+                        <div class="bg-orange-50/60 border-2 border-orange-200 rounded-2xl p-5 text-base sm:text-lg font-bold text-slate-800 leading-loose">
+                    `;
+                    ex.storyParts.forEach(part => {
+                        if (part.text) {
+                            bodyHTML += `<span>${part.text}</span>`;
+                        } else {
+                            bodyHTML += `
+                                <span class="inline-flex items-center gap-1 mx-0.5 align-baseline">
+                                    <span class="text-xs font-extrabold bg-orange-200 text-orange-900 px-1.5 py-0.5 rounded-md">${part.id + 1}</span>
+                                    <select id="q-${ex.id}-${part.id}" onchange="clearFeedback(this)" class="bg-white border-2 border-orange-300 rounded-xl px-2.5 py-0.5 font-extrabold text-orange-800 cursor-pointer text-base">
+                                        <option value="">---</option>
+                                        ${part.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                                    </select>
+                                    <span id="fb-${ex.id}-${part.id}" class="text-xs font-bold"></span>
+                                </span>
+                            `;
+                        }
+                    });
+                    bodyHTML += `</div>`;
+                }
+
+                // Footer button for individual exercise check
+                let footerHTML = `
+                    <div class="mt-5 pt-3 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="checkExercise(${ex.id})" class="btn-bounce ${ex.badgeColor} hover:opacity-95 text-white font-display font-bold px-5 py-2.5 rounded-2xl shadow-sm flex items-center gap-2 text-base transition">
+                            <span>✔️</span> Sprawdź Ćwiczenie ${ex.id}
+                        </button>
+                        <div id="ex-msg-${ex.id}" class="text-sm sm:text-base font-extrabold"></div>
+                    </div>
+                `;
+
+                section.innerHTML = headerHTML + bodyHTML + footerHTML;
+                container.appendChild(section);
+            });
+
+            updateTotalScoreDisplay();
+        }
+
+        // ==========================================
+        // VALIDATION & SCORING LOGIC
+        // ==========================================
+        function getExerciseMaxPoints(ex) {
+            if (ex.type === 'table_match') return ex.items.length * 2;
+            if (ex.type === 'story') return ex.storyParts.filter(p => p.id !== undefined).length;
+            return ex.items.length;
+        }
+
+        function getTotalMaxPoints() {
+            return exercisesData.reduce((sum, ex) => sum + getExerciseMaxPoints(ex), 0);
+        }
+
+        function clearFeedback(el) {
+            el.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-800', 'border-rose-500', 'bg-rose-50', 'text-rose-800');
+            el.classList.add('border-slate-300', 'bg-white');
+            const fbId = el.id.replace('q-', 'fb-');
+            const fbEl = document.getElementById(fbId);
+            if (fbEl) fbEl.innerHTML = '';
+        }
+
+        function markElement(inputEl, fbEl, isCorrect, correctAnswerText, hintText) {
+            inputEl.classList.remove('border-slate-300', 'bg-white', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-800', 'border-rose-500', 'bg-rose-50', 'text-rose-800');
+            if (isCorrect) {
+                inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                fbEl.innerHTML = `<span class="text-emerald-600 inline-flex items-center gap-1">✅ Super!</span>`;
+            } else {
+                inputEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+                fbEl.innerHTML = `<span class="text-rose-600 inline-flex flex-wrap items-center gap-1">❌ Poprawnie: <strong class="underline">${correctAnswerText}</strong> <span class="text-xs text-slate-500 font-semibold">(${hintText})</span></span>`;
+            }
+        }
+
+        function checkExercise(exId, silent = false) {
+            const ex = exercisesData.find(e => e.id === exId);
+            if (!ex) return 0;
+
+            let points = 0;
+            const maxPts = getExerciseMaxPoints(ex);
+
+            if (ex.type === 'table_match') {
+                ex.items.forEach((item, idx) => {
+                    // Check possessive
+                    const possEl = document.getElementById(`q-${ex.id}-${idx}-poss`);
+                    const possFb = document.getElementById(`fb-${ex.id}-${idx}-poss`);
+                    const isPossOk = possEl.value.trim().toLowerCase() === item.ansPoss.toLowerCase();
+                    if (isPossOk) points++;
+                    markElement(possEl, possFb, isPossOk, item.ansPoss, item.subject);
+
+                    // Check object
+                    const objEl = document.getElementById(`q-${ex.id}-${idx}-obj`);
+                    const objFb = document.getElementById(`fb-${ex.id}-${idx}-obj`);
+                    const isObjOk = objEl.value.trim().toLowerCase() === item.ansObj.toLowerCase();
+                    if (isObjOk) points++;
+                    markElement(objEl, objFb, isObjOk, item.ansObj, item.subject);
+                });
+            }
+            else if (ex.type === 'select') {
+                ex.items.forEach((item, idx) => {
+                    const el = document.getElementById(`q-${ex.id}-${idx}`);
+                    const fb = document.getElementById(`fb-${ex.id}-${idx}`);
+                    const isOk = el.value.trim().toLowerCase() === item.answer.toLowerCase();
+                    if (isOk) points++;
+                    markElement(el, fb, isOk, item.answer, item.hint);
+                });
+            }
+            else if (ex.type === 'input' || ex.type === 'wordbank') {
+                ex.items.forEach((item, idx) => {
+                    const el = document.getElementById(`q-${ex.id}-${idx}`);
+                    const fb = document.getElementById(`fb-${ex.id}-${idx}`);
+                    const userVal = el.value.trim().toLowerCase().replace(/[.!?]+$/, '');
+                    const isOk = item.answer.some(ans => ans.toLowerCase() === userVal);
+                    if (isOk) points++;
+                    // Capitalize display answer if at the beginning of a sentence
+                    const startsSentence = item.prefix.trim().endsWith('>') || /^\d+\.\s*$/.test(item.prefix.trim()) || item.prefix.includes('➡️') && item.suffix.startsWith('dog');
+                    const displayAns = startsSentence ? item.answer[0].charAt(0).toUpperCase() + item.answer[0].slice(1) : item.answer[0];
+                    markElement(el, fb, isOk, displayAns, item.hint);
+                });
+            }
+            else if (ex.type === 'story') {
+                ex.storyParts.forEach(part => {
+                    if (part.id !== undefined) {
+                        const el = document.getElementById(`q-${ex.id}-${part.id}`);
+                        const fb = document.getElementById(`fb-${ex.id}-${part.id}`);
+                        // Note: for blank 1 (Reksio), both 'him' and 'it' could make sense, but 'him' is in options.
+                        const isOk = el.value.trim().toLowerCase() === part.answer.toLowerCase();
+                        if (isOk) points++;
+                        markElement(el, fb, isOk, part.answer, part.hint);
+                    }
+                });
+            }
+
+            // Update exercise badge and message
+            const scoreBadge = document.getElementById(`ex-score-${ex.id}`);
+            scoreBadge.textContent = `${points} / ${maxPts} pkt`;
+            scoreBadge.className = points === maxPts
+                ? "bg-emerald-100 text-emerald-800 border border-emerald-300 font-display font-bold px-3 py-1 rounded-xl text-sm"
+                : "bg-amber-100 text-amber-800 border border-amber-300 font-display font-bold px-3 py-1 rounded-xl text-sm";
+
+            const msgEl = document.getElementById(`ex-msg-${ex.id}`);
+            if (points === maxPts) {
+                msgEl.innerHTML = `<span class="text-emerald-600">🎉 Brawo! Bezbłędnie (${points}/${maxPts})!</span>`;
+                if (!silent && typeof confetti === 'function') {
+                    confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+                }
+            } else if (points >= Math.ceil(maxPts / 2)) {
+                msgEl.innerHTML = `<span class="text-amber-600">👍 Dobra robota! Masz ${points} z ${maxPts} pkt. Popraw czerwone luki!</span>`;
+            } else {
+                msgEl.innerHTML = `<span class="text-rose-600">💪 Nie poddawaj się! Zerknij do ściągawki i spróbuj ponownie.</span>`;
+            }
+
+            ex.currentScore = points;
+            updateTotalScoreDisplay();
+            return points;
+        }
+
+        function checkAllExercises() {
+            let totalEarned = 0;
+            exercisesData.forEach(ex => {
+                totalEarned += checkExercise(ex.id, true);
+            });
+
+            const maxTotal = getTotalMaxPoints();
+            const percent = Math.round((totalEarned / maxTotal) * 100);
+            const finalMsg = document.getElementById('final-message');
+
+            if (percent === 100) {
+                finalMsg.innerHTML = `<span class="text-emerald-600">🏆 NIESAMOWITE! Zdobyłeś 100% punktów! Jesteś prawdziwym Mistrzem Angielskiego!</span>`;
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+                }
+            } else if (percent >= 80) {
+                finalMsg.innerHTML = `<span class="text-emerald-600">🌟 Świetny wynik (${percent}%)! Brakuje Ci już tylko kilku punktów do perfekcji!</span>`;
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+                }
+            } else if (percent >= 50) {
+                finalMsg.innerHTML = `<span class="text-amber-600">👏 Dobra robota (${percent}%)! Zobacz czerwone podpowiedzi powyżej i popraw błędy.</span>`;
+            } else {
+                finalMsg.innerHTML = `<span class="text-indigo-600">🚀 Dobry początek (${percent}%)! Otwórz ściągawkę na górze strony i spróbuj poprawić odpowiedzi.</span>`;
+            }
+        }
+
+        function updateTotalScoreDisplay() {
+            const maxTotal = getTotalMaxPoints();
+            const totalEarned = exercisesData.reduce((sum, ex) => sum + (ex.currentScore || 0), 0);
+
+            document.getElementById('live-score').textContent = totalEarned;
+            document.getElementById('max-score').textContent = maxTotal;
+            document.getElementById('bottom-score').textContent = totalEarned;
+            document.getElementById('bottom-max-score').textContent = maxTotal;
+
+            // Calculate 5-star rating
+            const ratio = totalEarned / maxTotal;
+            let stars = '☆☆☆☆☆';
+            if (ratio >= 0.95) stars = '⭐⭐⭐⭐⭐';
+            else if (ratio >= 0.75) stars = '⭐⭐⭐⭐☆';
+            else if (ratio >= 0.50) stars = '⭐⭐⭐☆☆';
+            else if (ratio >= 0.25) stars = '⭐⭐☆☆☆';
+            else if (totalEarned > 0) stars = '⭐☆☆☆☆';
+
+            document.getElementById('star-rating').textContent = stars;
+        }
+
+        // ==========================================
+        // UI HELPERS: CHEAT SHEET & RESET MODAL
+        // ==========================================
+        function toggleCheatSheet() {
+            const sheet = document.getElementById('cheat-sheet');
+            const btn = document.getElementById('toggle-sheet-btn');
+            if (sheet.classList.contains('hidden')) {
+                sheet.classList.remove('hidden');
+                btn.innerHTML = `<span>💡</span> <span class="hidden sm:inline">Ukryj</span> Ściągawkę`;
+            } else {
+                sheet.classList.add('hidden');
+                btn.innerHTML = `<span>💡</span> <span class="hidden sm:inline">Pokaż</span> Ściągawkę`;
+            }
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetAll() {
+            exercisesData.forEach(ex => {
+                ex.currentScore = 0;
+            });
+            renderExercises();
+            document.getElementById('final-message').textContent = "Wszystko wyczyszczone! Możesz zacząć od nowa. Powodzenia!";
+            closeResetModal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderExercises();
+        });
+    </script>
+</body>
+</html>
